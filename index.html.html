@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090909"><title>WOTWOT FX PRO</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#090909;color:#f5f5f5;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{max-width:520px;margin:auto;padding:22px 17px 40px}.top{display:flex;justify-content:space-between;align-items:center;margin:8px 0 24px}
+.logo{font-weight:900;font-size:25px;letter-spacing:1.5px}.sub{color:#858585;font-size:10px;letter-spacing:2px;margin-top:4px}
+.pill{border:1px solid #285a3b;color:#7ce39c;border-radius:30px;padding:7px 12px;font-size:11px;font-weight:800}
+.card{background:#151515;border:1px solid #303030;border-radius:17px;padding:17px;margin:13px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.label{color:#999;font-size:11px;letter-spacing:1px;font-weight:700}
+.value{font-size:17px;font-weight:800}.muted{color:#8b8b8b;font-size:12px}.line{height:1px;background:#333;margin:15px 0}
+.signal{font-size:44px;font-weight:900;letter-spacing:2px;margin:10px 0}.wait{color:#ddd}.buy{color:#65d98a}.sell{color:#f07878}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#242424;border-radius:12px;padding:13px}.metric.full{grid-column:1/-1}
+.price{font-size:23px;font-weight:850;margin-top:9px}.green{color:#65d98a}.red{color:#f07878}
+button{width:100%;border:0;border-radius:12px;padding:15px;background:#f2f2f2;color:#111;font-weight:900;font-size:13px;letter-spacing:1px;margin-top:12px}
+select{background:#242424;color:white;border:1px solid #444;padding:9px;border-radius:8px}
+.note{font-size:11px;color:#888;line-height:1.55}.tabs{display:flex;gap:8px;margin:16px 0}.tab{flex:1;text-align:center;padding:11px 5px;border-radius:10px;background:#1e1e1e;color:#aaa;font-size:11px}
+.active{background:#eee;color:#111;font-weight:800}.hidden{display:none}.footer{text-align:center;color:#666;font-size:10px;letter-spacing:1px;margin:22px 0}
+</style></head>
+<body><main>
+<header class="top"><div><div class="logo">WOTWOT FX</div><div class="sub">PRO TRADING SYSTEM</div></div><span class="pill">PRO</span></header>
+<section class="card">
+ <div class="row"><span class="label">MARKET</span><span class="value">XAUUSD</span></div>
+ <div class="row" style="margin-top:15px"><span class="label">TIMEFRAME</span><span class="value">M15</span></div>
+ <div class="row" style="margin-top:15px"><span class="label">DATA SOURCE</span><span class="muted">Prototype / no live feed</span></div>
+ <div class="line"></div>
+ <div class="row"><span class="label">MARKET DIRECTION</span><span id="trend" class="value">—</span></div>
+</section>
+<section class="card">
+ <div class="row"><span class="label">SIGNAL STATUS</span><span id="status" class="pill" style="color:#ddd;border-color:#555">DEMO ONLY</span></div>
+ <div id="signal" class="signal wait">WAIT</div>
+ <div class="muted" id="reason">No live broker data connected. Demo controls below are for interface testing only.</div>
+ <div class="line"></div>
+ <div class="metrics">
+  <div class="metric"><div class="label">ENTRY</div><div class="price" id="entry">—</div></div>
+  <div class="metric"><div class="label">STOP LOSS</div><div class="price red" id="sl">—</div></div>
+  <div class="metric full"><div class="label">TAKE PROFIT 1</div><div class="price green" id="tp">—</div></div>
+ </div>
+</section>
+<div class="tabs"><div class="tab active" data-tab="dashboard">DASHBOARD</div><div class="tab" data-tab="levels">S&R LEVELS</div><div class="tab" data-tab="settings">SETTINGS</div></div>
+<section id="dashboard" class="card">
+ <div class="label">SIGNAL ENGINE</div>
+ <p class="muted">Planned rules: confirmed support/resistance → breakout → pullback retest → candle-close confirmation → EMA trend filter.</p>
+ <button onclick="demo('BUY')">PREVIEW BUY LAYOUT</button><button onclick="demo('SELL')" style="background:#f07878">PREVIEW SELL LAYOUT</button><button onclick="demo('WAIT')" style="background:#333;color:white">RESET TO WAIT</button>
+ <p class="note">These buttons only preview the interface. They do not analyse prices or generate trading recommendations.</p>
+</section>
+<section id="levels" class="card hidden">
+ <div class="label">SUPPORT & RESISTANCE</div><p class="muted">Live levels will appear after the candle feed and exact indicator rules are connected.</p>
+ <div class="row"><span class="label">RESISTANCE</span><b>—</b></div><div class="line"></div><div class="row"><span class="label">SUPPORT</span><b>—</b></div>
+</section>
+<section id="settings" class="card hidden">
+ <div class="label">APP CONFIGURATION</div><p class="muted">Market</p><select><option>XAUUSD</option></select><p class="muted">Timeframe</p><select><option>M15</option></select>
+ <p class="note">Broker: Versus Trade. Connection: not configured. Never enter your MT5 trading password into this prototype.</p>
+</section>
+<div class="footer">READ-ONLY PROTOTYPE • NOT CONNECTED TO A BROKER</div>
+</main>
+<script>
+function demo(s){let el=document.getElementById('signal');el.textContent=s;el.className='signal '+(s==='BUY'?'buy':s==='SELL'?'sell':'wait');document.getElementById('status').textContent='UI PREVIEW';document.getElementById('trend').textContent=s==='BUY'?'BULLISH':s==='SELL'?'BEARISH':'—';document.getElementById('entry').textContent='—';document.getElementById('sl').textContent='—';document.getElementById('tp').textContent='—';document.getElementById('reason').textContent='Interface preview only. No price calculations or live signal.'}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));t.classList.add('active');['dashboard','levels','settings'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==t.dataset.tab));}));
+</script></body></html>
