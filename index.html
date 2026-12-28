@@ -1,20 +1,122 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090a0c"><title>WOTWOT FX PRO</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090a0c">
+<title>WOTWOT FX PRO</title>
 <style>
-:root{color-scheme:dark;--bg:#090a0c;--panel:#15171b;--line:#292d34;--muted:#8c929c;--green:#36d889;--red:#ff5b67;--gold:#e9c66d}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f6f8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{width:min(100%,520px);margin:auto;padding:18px 15px 34px}header{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 20px}.brand{font-size:23px;font-weight:900;letter-spacing:1.2px}.tag{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:3px}.pro{border:1px solid #3a414b;border-radius:20px;padding:7px 12px;font-size:11px;font-weight:800;color:#dfe3e8}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:12px}.topgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}label,.kicker{display:block;font-size:10px;color:var(--muted);font-weight:800;letter-spacing:1.1px;margin-bottom:8px}select{width:100%;background:#22262c;color:#fff;border:1px solid #3a4049;border-radius:10px;padding:12px 10px;font-size:15px;font-weight:750}.marketline,.signalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.connection{font-size:10px;color:var(--gold);border:1px solid #5b4b27;border-radius:20px;padding:6px 9px}.symbol{font-size:12px;color:var(--muted);margin-top:13px}.signal{font-size:42px;font-weight:950;letter-spacing:1px;margin:10px 0 2px;color:#dce0e5}.reason{font-size:12px;color:var(--muted);line-height:1.5}hr{border:0;border-top:1px solid var(--line);margin:16px 0}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.level{background:#202329;border-radius:11px;padding:11px 9px;min-width:0}.level .name{font-size:9px;color:var(--muted);font-weight:800;letter-spacing:.7px}.level .num{font-size:18px;font-weight:850;margin-top:8px;white-space:nowrap}.sl{color:var(--red)}.tp{color:var(--green)}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0 10px}.tab{padding:12px 4px;border:1px solid var(--line);border-radius:10px;text-align:center;color:var(--muted);font-size:11px;font-weight:850;background:#15171b}.tab.active{background:#e9edf2;color:#101216;border-color:#e9edf2}.panel{display:none}.panel.active{display:block}.tfgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tf{padding:12px 5px;background:#202329;border:1px solid #343a43;border-radius:10px;text-align:center;font-size:13px;font-weight:800;color:#c9ced6}.tf.selected{border-color:#f2f4f7;color:#fff;background:#343941}.settingrow{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.settingrow:last-child{border:0}.settingrow span{color:var(--muted)}.smallnote{font-size:10px;color:#777f89;line-height:1.55;margin:12px 2px 0}.footer{text-align:center;color:#626a75;font-size:9px;letter-spacing:1px;margin:20px 0 4px}@media(max-width:360px){.level .num{font-size:16px}.card{padding:13px}}
-</style></head><body><main>
+:root{color-scheme:dark;--bg:#090a0c;--panel:#15171b;--line:#292d34;--muted:#8c929c;--green:#36d889;--red:#ff5b67;--gold:#e9c66d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f6f8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(100%,520px);margin:auto;padding:18px 15px 34px}
+header{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 20px}.brand{font-size:23px;font-weight:900;letter-spacing:1.2px}.tag{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:3px}.pro{border:1px solid #3a414b;border-radius:20px;padding:7px 12px;font-size:11px;font-weight:800;color:#dfe3e8}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:12px}.topgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label,.kicker{display:block;font-size:10px;color:var(--muted);font-weight:800;letter-spacing:1.1px;margin-bottom:8px}
+select,input{width:100%;background:#22262c;color:#fff;border:1px solid #3a4049;border-radius:10px;padding:12px 10px;font-size:15px;font-weight:700}
+.marketline,.signalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;gap:8px}.connection{font-size:10px;color:var(--gold);border:1px solid #5b4b27;border-radius:20px;padding:6px 9px;text-align:center}
+.symbol{font-size:12px;color:var(--muted);margin-top:13px}.signal{font-size:42px;font-weight:950;letter-spacing:1px;margin:10px 0 2px;color:#dce0e5}
+.reason{font-size:12px;color:var(--muted);line-height:1.5}hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.level{background:#202329;border-radius:11px;padding:11px 9px;min-width:0}.level .name{font-size:9px;color:var(--muted);font-weight:800;letter-spacing:.7px}.level .num{font-size:18px;font-weight:850;margin-top:8px;white-space:nowrap}.sl{color:var(--red)}.tp{color:var(--green)}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0 10px}.tab,.tf,.action{padding:12px 6px;border:1px solid var(--line);border-radius:10px;text-align:center;color:var(--muted);font-size:11px;font-weight:850;background:#15171b}
+.tab.active{background:#e9edf2;color:#101216;border-color:#e9edf2}.panel{display:none}.panel.active{display:block}
+.tfgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tf{background:#202329;border-color:#343a43;color:#c9ced6;font-size:13px}.tf.selected{border-color:#f2f4f7;color:#fff;background:#343941}
+.settingrow{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.settingrow span{color:var(--muted)}
+.action{width:100%;background:#e9edf2;color:#101216;border:0;font-size:13px;margin-top:10px}.action.secondary{background:#252a31;color:#fff;border:1px solid #414854}
+.smallnote{font-size:10px;color:#9299a3;line-height:1.55;margin:12px 2px 0}.footer{text-align:center;color:#626a75;font-size:9px;letter-spacing:1px;margin:20px 0 4px}
+@media(max-width:360px){.level .num{font-size:16px}.card{padding:13px}}
+</style>
+</head>
+<body><main>
 <header><div><div class="brand">WOTWOT FX</div><div class="tag">PRO TRADING SYSTEM</div></div><div class="pro">PRO</div></header>
-<section class="card"><div class="marketline"><span class="kicker" style="margin:0">MARKET</span><span class="connection" id="marketStatus">EXTERNAL DATA · CONNECTING</span></div><div class="topgrid"><div><label for="market">INSTRUMENT</label><select id="market"><option value="XAUUSD">XAUUSD · GOLD</option></select></div><div><label for="tf">TIMEFRAME</label><select id="tf"><option>M1</option><option>M5</option><option selected>M15</option><option>M30</option><option>H1</option><option>H4</option><option>D1</option></select></div></div><div class="symbol" id="active">XAUUSD · M15</div></section>
-<section class="card"><div class="signalhead"><span class="kicker" style="margin:0">SIGNAL</span><span class="connection" id="signalStatus">CONNECTING</span></div><div class="signal">WAIT</div><div class="reason">Waiting for verified external candle data. No broker feed is connected.</div><hr><div class="levels"><div class="level"><div class="name">ENTRY</div><div class="num">—</div></div><div class="level"><div class="name">STOP LOSS</div><div class="num sl">—</div></div><div class="level"><div class="name">TAKE PROFIT 1</div><div class="num tp">—</div></div></div></section>
+<section class="card">
+ <div class="marketline"><span class="kicker" style="margin:0">MARKET</span><span class="connection" id="marketStatus">NOT CONNECTED</span></div>
+ <div class="topgrid">
+  <div><label for="market">INSTRUMENT</label><select id="market"><option value="XAU/USD">XAUUSD · GOLD</option><option value="BTC/USD">BTCUSD · BITCOIN</option></select></div>
+  <div><label for="tf">TIMEFRAME</label><select id="tf"><option value="1min">M1</option><option value="5min">M5</option><option value="15min" selected>M15</option><option value="30min">M30</option><option value="1h">H1</option><option value="4h">H4</option><option value="1day">D1</option><option value="1week">W1</option><option value="1month">MN</option></select></div>
+ </div><div class="symbol" id="active">XAUUSD · M15</div>
+</section>
+<section class="card">
+ <div class="signalhead"><span class="kicker" style="margin:0">SIGNAL</span><span class="connection" id="signalStatus">WAITING FOR DATA</span></div>
+ <div class="signal" id="signal">WAIT</div><div class="reason" id="reason">Add your Twelve Data API key in Settings, then connect the feed.</div>
+ <hr><div class="levels"><div class="level"><div class="name">ENTRY</div><div class="num" id="entry">—</div></div><div class="level"><div class="name">STOP LOSS</div><div class="num sl" id="stop">—</div></div><div class="level"><div class="name">TAKE PROFIT 1</div><div class="num tp" id="target">—</div></div></div>
+</section>
 <nav class="tabs"><button class="tab active" data-panel="dashboard">DASHBOARD</button><button class="tab" data-panel="timeframes">TIMEFRAMES</button><button class="tab" data-panel="settings">SETTINGS</button></nav>
-<section class="card panel active" id="dashboard"><div class="kicker">STRATEGY</div><div class="settingrow"><span>Setup</span><b>Support &amp; Resistance</b></div><div class="settingrow"><span>Entry</span><b>Breakout + Pullback</b></div><div class="settingrow"><span>Confirmation</span><b>EMA 20 / EMA 50</b></div><div class="settingrow"><span>Candle</span><b>Closed candle only</b></div></section>
-<section class="card panel" id="timeframes"><div class="kicker">SELECT TIMEFRAME</div><div class="tfgrid"><button class="tf">M1</button><button class="tf">M5</button><button class="tf selected">M15</button><button class="tf">M30</button><button class="tf">H1</button><button class="tf">H4</button><button class="tf">D1</button></div><p class="smallnote">Signals are calculated only from closed candles when data is available.</p></section>
-<section class="card panel" id="settings"><div class="kicker">CONFIGURATION</div><div class="settingrow"><span>Broker</span><b>Versus Trade · MT5 (not connected)</b></div><div class="settingrow"><span>Data source</span><b>External public feed</b></div><div class="settingrow"><span>EMA fast / slow</span><b>20 / 50</b></div><div class="settingrow"><span>Signal mode</span><b>Confirmed only</b></div><div class="settingrow"><span>Execution</span><b>Read-only</b></div><p class="smallnote">External indicative data only; it may differ from Versus Trade quotes. This page cannot place trades. Never enter your MT5 password here.</p></section><div class="footer">WOTWOT FX PRO · READ-ONLY · EXTERNAL DATA</div></main>
+<section class="card panel active" id="dashboard">
+ <div class="kicker">STRATEGY</div><div class="settingrow"><span>Setup</span><b>Support &amp; Resistance</b></div><div class="settingrow"><span>Entry</span><b>Breakout + Pullback</b></div><div class="settingrow"><span>Confirmation</span><b>EMA 20 / EMA 50</b></div><div class="settingrow"><span>Candle</span><b>Closed candle only</b></div><div class="settingrow"><span>Risk / Reward</span><b>1 : 1.5</b></div>
+</section>
+<section class="card panel" id="timeframes">
+ <div class="kicker">SELECT TIMEFRAME</div><div class="tfgrid">
+ <button class="tf" data-value="1min">M1</button><button class="tf" data-value="5min">M5</button><button class="tf selected" data-value="15min">M15</button><button class="tf" data-value="30min">M30</button><button class="tf" data-value="1h">H1</button><button class="tf" data-value="4h">H4</button><button class="tf" data-value="1day">D1</button><button class="tf" data-value="1week">W1</button><button class="tf" data-value="1month">MN</button></div>
+ <p class="smallnote">Signals are calculated from completed candles only. Weekly and monthly intervals update less frequently.</p>
+</section>
+<section class="card panel" id="settings">
+ <div class="kicker">TWELVE DATA CONNECTION</div>
+ <label for="apiKey">YOUR API KEY</label><input id="apiKey" type="password" autocomplete="off" placeholder="Paste your Twelve Data API key">
+ <button class="action" id="connect">SAVE KEY &amp; CONNECT</button><button class="action secondary" id="disconnect">REMOVE SAVED KEY</button>
+ <p class="smallnote" id="keyNote">Your key is saved only in this browser's local storage on this device. It is not written into the GitHub file, but browser storage is not a secure vault. Anyone with access to this browser profile may be able to retrieve it. Do not use this on a shared device.</p>
+ <hr><div class="kicker">CONFIGURATION</div>
+ <div class="settingrow"><span>Data provider</span><b>Twelve Data REST API</b></div><div class="settingrow"><span>EMA fast / slow</span><b>20 / 50</b></div><div class="settingrow"><span>Signal mode</span><b>Confirmed only</b></div><div class="settingrow"><span>Execution</span><b>Read-only</b></div>
+ <p class="smallnote">Market-data access depends on your Twelve Data plan and symbol permissions. Gold spot data may not be included in the free plan. This dashboard does not connect to your broker or place trades.</p>
+</section>
+<div class="footer">WOTWOT FX PRO · READ-ONLY · TWELVE DATA</div>
+</main>
 <script>
-const market=document.getElementById('market'),tf=document.getElementById('tf'),active=document.getElementById('active'),sig=document.querySelector('.signal'),reason=document.querySelector('.reason'),sigStatus=document.getElementById('signalStatus'),marketStatus=document.getElementById('marketStatus'),levels=[...document.querySelectorAll('.level .num')];
-function sync(){active.textContent=market.value+' · '+tf.value;document.querySelectorAll('.tf').forEach(b=>b.classList.toggle('selected',b.textContent===tf.value))}function wait(msg,status='NO CONFIRMED SETUP'){sig.textContent='WAIT';sig.style.color='#dce0e5';sigStatus.textContent=status;reason.textContent=msg;levels.forEach(x=>x.textContent='—')}
-function ema(a,n){let k=2/(n+1),v=a[0],o=[v];for(let i=1;i<a.length;i++){v=a[i]*k+v*(1-k);o.push(v)}return o}function fmt(n){return n.toFixed(2)}
-function analyse(b){if(b.length<60){wait('Not enough candle history to calculate a reliable setup.');return}let c=b.map(x=>+x.close),e20=ema(c,20),e50=ema(c,50),i=b.length-1,last=b[i],prior=b.slice(i-20,i),res=Math.max(...prior.map(x=>+x.high)),sup=Math.min(...prior.map(x=>+x.low)),tol=Math.max((res-sup)*.08,.15),dir='',why='';for(let j=Math.max(20,i-6);j<i;j++){let p=b.slice(j-20,j),r=Math.max(...p.map(x=>+x.high)),s=Math.min(...p.map(x=>+x.low));if(+b[j].close>r&&+last.low<=r+tol&&+last.close>r&&e20[i]>e50[i]){dir='BUY';why='Resistance breakout retest confirmed; EMA 20 is above EMA 50.'}if(+b[j].close<s&&+last.high>=s-tol&&+last.close<s&&e20[i]<e50[i]){dir='SELL';why='Support breakdown retest confirmed; EMA 20 is below EMA 50.'}}if(!dir){wait('No confirmed breakout-pullback setup on the latest closed candle. Waiting for S/R retest and EMA confirmation.');return}let entry=+last.close,risk=dir==='BUY'?entry-(+last.low):(+last.high)-entry;if(!(risk>0)){wait('Setup detected but stop distance is invalid.');return}let sl=dir==='BUY'?+last.low-Math.max(risk*.12,.05):+last.high+Math.max(risk*.12,.05),tp=dir==='BUY'?entry+(entry-sl)*1.5:entry-(sl-entry)*1.5;sig.textContent=dir;sig.style.color=dir==='BUY'?'var(--green)':'var(--red)';sigStatus.textContent='CONFIRMED · EXTERNAL';reason.textContent=why+' Indicative levels from external data.';levels[0].textContent=fmt(entry);levels[1].textContent=fmt(sl);levels[2].textContent=fmt(tp)}
-async function load(){let map={M1:'1m',M5:'5m',M15:'15m',M30:'30m',H1:'1h',H4:'4h',D1:'1d'},it=map[tf.value];sync();marketStatus.textContent='EXTERNAL DATA · CONNECTING';sigStatus.textContent='CONNECTING';try{let r=await fetch('https://biquote.io/api/XAUUSD/ohlc?interval='+it+'&limit=200',{cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);let d=await r.json();if(!Array.isArray(d.bars))throw Error('Unexpected data');let bars=d.bars.filter(x=>x.isOpen!==true).sort((a,b)=>new Date(a.openTime)-new Date(b.openTime));analyse(bars);marketStatus.textContent='EXTERNAL FEED · '+new Date().toLocaleTimeString()}catch(e){marketStatus.textContent='DATA UNAVAILABLE';wait('Could not retrieve external candles. No live or simulated signals are shown. Try again later.','FEED ERROR')}}
-tf.addEventListener('change',load);document.querySelectorAll('.tf').forEach(b=>b.addEventListener('click',()=>{tf.value=b.textContent;load()}));document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.panel))}));sync();load();setInterval(load,60000);
+const $=id=>document.getElementById(id);
+const market=$('market'),tf=$('tf'),keyInput=$('apiKey');
+const intervalLabels={'1min':'M1','5min':'M5','15min':'M15','30min':'M30','1h':'H1','4h':'H4','1day':'D1','1week':'W1','1month':'MN'};
+let busy=false, refreshTimer=null;
+function sync(){ $('active').textContent=(market.value==='XAU/USD'?'XAUUSD':'BTCUSD')+' · '+intervalLabels[tf.value];document.querySelectorAll('.tf').forEach(b=>b.classList.toggle('selected',b.dataset.value===tf.value));}
+function showWait(message,status='WAITING'){ $('signal').textContent='WAIT';$('signal').style.color='#dce0e5';$('signalStatus').textContent=status;$('reason').textContent=message;$('entry').textContent=$('stop').textContent=$('target').textContent='—';}
+function ema(values,n){const k=2/(n+1);let v=values[0];const out=[v];for(let i=1;i<values.length;i++){v=values[i]*k+v*(1-k);out.push(v);}return out;}
+function fmt(v){return Number(v).toFixed(2);}
+function analyse(rows){
+ if(rows.length<65){showWait('Not enough candle history. Need at least 65 completed candles.');return;}
+ const closes=rows.map(x=>+x.close),e20=ema(closes,20),e50=ema(closes,50),i=rows.length-1,last=rows[i];
+ const lookback=20, start=Math.max(lookback,i-6);let setup=null;
+ for(let j=start;j<i;j++){
+  const before=rows.slice(j-lookback,j);if(before.length<lookback)continue;
+  const resistance=Math.max(...before.map(x=>+x.high)),support=Math.min(...before.map(x=>+x.low));
+  const candle=rows[j], tolerance=Math.max((resistance-support)*0.025,Math.abs(+candle.close)*0.00015);
+  const bullishBreak=+candle.close>resistance;
+  const bearishBreak=+candle.close<support;
+  if(bullishBreak && +last.low<=resistance+tolerance && +last.close>resistance && +last.close>+last.open && e20[i]>e50[i])setup={side:'BUY',level:resistance,why:'Resistance breakout and retest confirmed; EMA 20 is above EMA 50.'};
+  if(bearishBreak && +last.high>=support-tolerance && +last.close<support && +last.close<+last.open && e20[i]<e50[i])setup={side:'SELL',level:support,why:'Support breakdown and retest confirmed; EMA 20 is below EMA 50.'};
+ }
+ if(!setup){showWait('No confirmed breakout-pullback setup on the latest completed candle. Waiting for price action and EMA confirmation.','NO SETUP');return;}
+ const entry=+last.close,buffer=Math.max((+last.high- +last.low)*0.15,entry*0.0001);
+ const sl=setup.side==='BUY'?Math.min(+last.low,setup.level)-buffer:Math.max(+last.high,setup.level)+buffer;
+ const risk=Math.abs(entry-sl);if(!Number.isFinite(risk)||risk<=0){showWait('Setup found, but stop-loss calculation was invalid.');return;}
+ const tp=setup.side==='BUY'?entry+risk*1.5:entry-risk*1.5;
+ $('signal').textContent=setup.side;$('signal').style.color=setup.side==='BUY'?'var(--green)':'var(--red)';$('signalStatus').textContent='CONFIRMED · CLOSED CANDLE';$('reason').textContent=setup.why+' Indicative prices from Twelve Data.';$('entry').textContent=fmt(entry);$('stop').textContent=fmt(sl);$('target').textContent=fmt(tp);
+}
+async function loadData(){
+ if(busy)return;const apiKey=localStorage.getItem('wotwot_td_key');
+ sync();if(!apiKey){$('marketStatus').textContent='NOT CONNECTED';showWait('Open Settings and add your Twelve Data API key.');return;}
+ busy=true;$('marketStatus').textContent='FETCHING DATA';$('signalStatus').textContent='LOADING';
+ try{
+  const url=new URL('https://api.twelvedata.com/time_series');url.searchParams.set('symbol',market.value);url.searchParams.set('interval',tf.value);url.searchParams.set('outputsize','100');url.searchParams.set('order','DESC');url.searchParams.set('apikey',apiKey);
+  const response=await fetch(url.toString(),{cache:'no-store'});const data=await response.json();
+  if(!response.ok||data.status==='error'||!Array.isArray(data.values)){
+   const message=data.message||data.code||('HTTP '+response.status);
+   throw new Error(String(message));
+  }
+  // API returns newest first. Drop the newest candle conservatively so only completed bars are analysed.
+  const rows=data.values.slice(1).map(v=>({datetime:v.datetime,open:+v.open,high:+v.high,low:+v.low,close:+v.close})).reverse();
+  if(rows.some(x=>![x.open,x.high,x.low,x.close].every(Number.isFinite)))throw new Error('Invalid candle values received.');
+  analyse(rows);$('marketStatus').textContent='CONNECTED · '+new Date().toLocaleTimeString();
+ }catch(err){
+  $('marketStatus').textContent='DATA ERROR';let msg=err.message||'Unknown error';
+  if(/403|permission|plan|access/i.test(msg))msg='Your plan may not include this symbol or interval. '+msg;
+  else if(/401|apikey|api key|unauthorized/i.test(msg))msg='API key rejected. Check the key in Settings.';
+  else if(/429|limit|credits/i.test(msg))msg='API request limit or credits reached. Wait before retrying.';
+  showWait(msg,'FEED ERROR');
+ }finally{busy=false;}
+}
+function startRefresh(){if(refreshTimer)clearInterval(refreshTimer);loadData();refreshTimer=setInterval(loadData,60000);}
+$('connect').addEventListener('click',()=>{const k=keyInput.value.trim();if(!k){showWait('Paste your Twelve Data API key first.','KEY REQUIRED');return;}localStorage.setItem('wotwot_td_key',k);keyInput.value='';startRefresh();});
+$('disconnect').addEventListener('click',()=>{localStorage.removeItem('wotwot_td_key');if(refreshTimer)clearInterval(refreshTimer);$('marketStatus').textContent='NOT CONNECTED';showWait('Saved API key removed from this browser.','DISCONNECTED');});
+market.addEventListener('change',loadData);tf.addEventListener('change',loadData);
+document.querySelectorAll('.tf').forEach(b=>b.addEventListener('click',()=>{tf.value=b.dataset.value;loadData();}));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.panel));}));
+sync();if(localStorage.getItem('wotwot_td_key')){keyInput.placeholder='Key saved on this device';startRefresh();}
 </script></body></html>
