@@ -4,108 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090a0c">
-<title>WOTWOT FX</title>
+<title>WOTWOT FX PRO</title>
 <style>
-:root{color-scheme:dark;--bg:#090a0c;--panel:#15171b;--line:#292d34;--muted:#8c929c;--green:#36d889;--red:#ff5b67;--cyan:#32c8df}
+:root{color-scheme:dark;--bg:#090a0c;--panel:#15171b;--line:#292d34;--muted:#8c929c;--green:#36d889;--red:#ff5b67;--gold:#e9c66d}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f6f8;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 main{width:min(100%,520px);margin:auto;padding:18px 15px 34px}
 header{display:flex;align-items:center;justify-content:space-between;margin:8px 2px 20px}
-.brand{font-size:23px;font-weight:900;letter-spacing:1.2px}.tag{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:
-
+.brand{font-size:23px;font-weight:900;letter-spacing:1.2px}.tag{font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:3px}
+.pro{border:1px solid #3a414b;border-radius:20px;padding:7px 12px;font-size:11px;font-weight:800;color:#dfe3e8}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin-bottom:12px}
 .topgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 label,.kicker{display:block;font-size:10px;color:var(--muted);font-weight:800;letter-spacing:1.1px;margin-bottom:8px}
 select{width:100%;background:#22262c;color:#fff;border:1px solid #3a4049;border-radius:10px;padding:12px 10px;font-size:15px;font-weight:750;outline:none}
 .marketline{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.connection{font-size:10px;color:#e9c66d;border:1px solid #5b4b27;border-radius:20px;padding:6px 9px}
-.symbol{font-size:12px;color:var(--muted);margin-top:13px}
-.signalhead{display:flex;justify-content:space-between;align-items:center}
-.signal{font-size:42px;font-weight:950;letter-spacing:1px;margin:10px 0 2px;color:#dce0e5}
-.reason{font-size:12px;color:var(--muted);line-height:1.45}
-hr{border:0;border-top:1px solid var(--line);margin:16px 0}
-.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.level{background:#202329;border-radius:11px;padding:11px 9px;min-width:0}
-.level .name{font-size:9px;color:var(--muted);font-weight:800;letter-spacing:.7px}
-.level .num{font-size:18px;font-weight:850;margin-top:8px;white-space:nowrap}
-.sl{color:var(--red)}.tp{color:var(--green)}
+.connection{font-size:10px;color:var(--gold);border:1px solid #5b4b27;border-radius:20px;padding:6px 9px}
+.symbol{font-size:12px;color:var(--muted);margin-top:13px}.signalhead{display:flex;justify-content:space-between;align-items:center}
+.signal{font-size:42px;font-weight:950;letter-spacing:1px;margin:10px 0 2px;color:#dce0e5}.reason{font-size:12px;color:var(--muted);line-height:1.5}
+hr{border:0;border-top:1px solid var(--line);margin:16px 0}.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.level{background:#202329;border-radius:11px;padding:11px 9px;min-width:0}.level .name{font-size:9px;color:var(--muted);font-weight:800;letter-spacing:.7px}
+.level .num{font-size:18px;font-weight:850;margin-top:8px;white-space:nowrap}.sl{color:var(--red)}.tp{color:var(--green)}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0 10px}
 .tab{padding:12px 4px;border:1px solid var(--line);border-radius:10px;text-align:center;color:var(--muted);font-size:11px;font-weight:850;background:#15171b}
-.tab.active{background:#e9edf2;color:#101216;border-color:#e9edf2}
-.panel{display:none}.panel.active{display:block}
-.tfgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.tf{padding:12px 5px;background:#202329;border:1px solid #343a43;border-radius:10px;text-align:center;font-size:13px;font-weight:800;color:#c9ced6}
-.tf.selected{border-color:#f2f4f7;color:#fff;background:#343941}
-.settingrow{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
-.settingrow:last-child{border:0}.settingrow span{color:var(--muted)}
-.smallnote{font-size:10px;color:#777f89;line-height:1.55;margin:12px 2px 0}
+.tab.active{background:#e9edf2;color:#101216;border-color:#e9edf2}.panel{display:none}.panel.active{display:block}
+.tfgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tf{padding:12px 5px;background:#202329;border:1px solid #343a43;border-radius:10px;text-align:center;font-size:13px;font-weight:800;color:#c9ced6}
+.tf.selected{border-color:#f2f4f7;color:#fff;background:#343941}.settingrow{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}
+.settingrow:last-child{border:0}.settingrow span{color:var(--muted)}.smallnote{font-size:10px;color:#777f89;line-height:1.55;margin:12px 2px 0}
 .footer{text-align:center;color:#626a75;font-size:9px;letter-spacing:1px;margin:20px 0 4px}
 @media(max-width:360px){.level .num{font-size:16px}.card{padding:13px}}
 </style>
 </head>
 <body><main>
 <header><div><div class="brand">WOTWOT FX</div><div class="tag">PRO TRADING SYSTEM</div></div><div class="pro">PRO</div></header>
-
-<section class="card">
- <div class="marketline"><span class="kicker" style="margin:0">MARKET</span><span class="connection">DATA NOT CONNECTED</span></div>
- <div class="topgrid">
-  <div><label for="market">INSTRUMENT</label><select id="market"><option value="XAUUSD">XAUUSD · GOLD</option><option value="BTCUSD">BTCUSD · BITCOIN</option></select></div>
-  <div><label for="tf">TIMEFRAME</label><select id="tf"><option>M1</option><option>M5</option><option selected>M15</option><option>M30</option><option>H1</option><option>H4</option><option>D1</option><option>W1</option><option>MN</option></select></div>
- </div>
- <div class="symbol" id="active">XAUUSD · M15</div>
-</section>
-
-<section class="card">
- <div class="signalhead"><span class="kicker" style="margin:0">SIGNAL</span><span class="connection">WAITING FOR DATA</span></div>
- <div class="signal">WAIT</div>
- <div class="reason">No verified market feed is connected. Signals and prices will appear only after a reliable candle feed is configured.</div>
- <hr>
- <div class="levels">
-  <div class="level"><div class="name">ENTRY</div><div class="num">—</div></div>
-  <div class="level"><div class="name">STOP LOSS</div><div class="num sl">—</div></div>
-  <div class="level"><div class="name">TAKE PROFIT 1</div><div class="num tp">—</div></div>
- </div>
-</section>
-
-<nav class="tabs">
- <button class="tab active" data-panel="dashboard">DASHBOARD</button>
- <button class="tab" data-panel="timeframes">TIMEFRAMES</button>
- <button class="tab" data-panel="settings">SETTINGS</button>
-</nav>
-
-<section class="card panel active" id="dashboard">
- <div class="kicker">STRATEGY</div>
- <div class="settingrow"><span>Setup</span><b>Support & Resistance</b></div>
- <div class="settingrow"><span>Entry</span><b>Breakout + Pullback</b></div>
- <div class="settingrow"><span>Confirmation</span><b>EMA 20 / EMA 50</b></div>
- <div class="settingrow"><span>Candle</span><b>Closed candle only</b></div>
-</section>
-
-<section class="card panel" id="timeframes">
- <div class="kicker">SELECT TIMEFRAME</div>
- <div class="tfgrid" id="tfgrid">
-  <button class="tf">M1</button><button class="tf">M5</button><button class="tf selected">M15</button>
-  <button class="tf">M30</button><button class="tf">H1</button><button class="tf">H4</button>
-  <button class="tf">D1</button><button class="tf">W1</button><button class="tf">MN</button>
- </div>
- <p class="smallnote">Each timeframe will be analysed separately when verified market data is connected.</p>
-</section>
-
-<section class="card panel" id="settings">
- <div class="kicker">CONFIGURATION</div>
- <div class="settingrow"><span>Broker</span><b>Versus Trade · MT5</b></div>
- <div class="settingrow"><span>EMA fast / slow</span><b>20 / 50</b></div>
- <div class="settingrow"><span>Signal mode</span><b>Confirmed only</b></div>
- <div class="settingrow"><span>Execution</span><b>Read-only</b></div>
- <p class="smallnote">This version does not connect to your broker, show live prices, or place trades. Never enter your MT5 password into this page.</p>
-</section>
-
+<section class="card"><div class="marketline"><span class="kicker" style="margin:0">MARKET</span><span class="connection">DATA NOT CONNECTED</span></div><div class="topgrid"><div><label for="market">INSTRUMENT</label><select id="market"><option value="XAUUSD">XAUUSD · GOLD</option><option value="BTCUSD">BTCUSD · BITCOIN</option></select></div><div><label for="tf">TIMEFRAME</label><select id="tf"><option>M1</option><option>M5</option><option selected>M15</option><option>M30</option><option>H1</option><option>H4</option><option>D1</option><option>W1</option><option>MN</option></select></div></div><div class="symbol" id="active">XAUUSD · M15</div></section>
+<section class="card"><div class="signalhead"><span class="kicker" style="margin:0">SIGNAL</span><span class="connection">WAITING FOR DATA</span></div><div class="signal">WAIT</div><div class="reason">No verified market feed is connected. Signals and prices will appear only after a reliable candle feed is configured.</div><hr><div class="levels"><div class="level"><div class="name">ENTRY</div><div class="num">—</div></div><div class="level"><div class="name">STOP LOSS</div><div class="num sl">—</div></div><div class="level"><div class="name">TAKE PROFIT 1</div><div class="num tp">—</div></div></div></section>
+<nav class="tabs"><button class="tab active" data-panel="dashboard">DASHBOARD</button><button class="tab" data-panel="timeframes">TIMEFRAMES</button><button class="tab" data-panel="settings">SETTINGS</button></nav>
+<section class="card panel active" id="dashboard"><div class="kicker">STRATEGY</div><div class="settingrow"><span>Setup</span><b>Support &amp; Resistance</b></div><div class="settingrow"><span>Entry</span><b>Breakout + Pullback</b></div><div class="settingrow"><span>Confirmation</span><b>EMA 20 / EMA 50</b></div><div class="settingrow"><span>Candle</span><b>Closed candle only</b></div></section>
+<section class="card panel" id="timeframes"><div class="kicker">SELECT TIMEFRAME</div><div class="tfgrid" id="tfgrid"><button class="tf">M1</button><button class="tf">M5</button><button class="tf selected">M15</button><button class="tf">M30</button><button class="tf">H1</button><button class="tf">H4</button><button class="tf">D1</button><button class="tf">W1</button><button class="tf">MN</button></div><p class="smallnote">Each timeframe will be analysed separately when verified market data is connected.</p></section>
+<section class="card panel" id="settings"><div class="kicker">CONFIGURATION</div><div class="settingrow"><span>Broker</span><b>Versus Trade · MT5</b></div><div class="settingrow"><span>EMA fast / slow</span><b>20 / 50</b></div><div class="settingrow"><span>Signal mode</span><b>Confirmed only</b></div><div class="settingrow"><span>Execution</span><b>Read-only</b></div><p class="smallnote">This version does not connect to your broker, show live prices, or place trades. Never enter your MT5 password into this page.</p></section>
 <div class="footer">WOTWOT FX PRO · READ-ONLY · NO FAKE SIGNALS</div>
 </main>
 <script>
 const market=document.getElementById('market'),tf=document.getElementById('tf'),active=document.getElementById('active');
 function sync(){active.textContent=market.value+' · '+tf.value;document.querySelectorAll('.tf').forEach(b=>b.classList.toggle('selected',b.textContent===tf.value));}
 market.addEventListener('change',sync);tf.addEventListener('change',sync);
-document.querySelectorAll('.tf').forEach(b=>b.addEventListener('click',()=>{tf.value=b.textContent;sync()}));
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.panel));}));
-sync();
+document.querySelectorAll('.tf').forEach(b=>b.addEventListener('click',()=>{tf.value=b.textContent;sync();}));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===b.dataset.panel));}));sync();
 </script></body></html>
